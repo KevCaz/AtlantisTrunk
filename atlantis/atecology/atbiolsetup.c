@@ -1044,15 +1044,27 @@ void Ecology_Init(MSEBoxModel *bm, FILE *llogfp) {
 
 	/* Identify recruitment time series ids for each vertebrate group */
 	check_for_ts = 0;
-	for (sp = 0; sp < bm->K_num_tot_sp; sp++) {
-		if (FunctGroupArray[sp].isVertebrate == TRUE) {
-			if (((int) (FunctGroupArray[sp].speciesParams[flagrecruit_id]) == ts_recruit) || ((int) (FunctGroupArray[sp].speciesParams[flagstocking_id] > 0))) {
-				check_for_ts++;
-				break;
+	for (sp = 0; sp < bm->K_num_tot_sp; sp++)
+	{
+		if (FunctGroupArray[sp].isVertebrate == TRUE)
+		{
+			if (((int)(FunctGroupArray[sp].speciesParams[flagrecruit_id]) == ts_recruit) || ((int)(FunctGroupArray[sp].speciesParams[flagstocking_id] > 0)))
+			{
+
+				if ((int) (FunctGroupArray[sp].speciesParams[flagrecruit_id]) == multiple_ts_recruit)  {
+					 // Do not check if using - as loaded elsewhere
+               }  else  {
+					 check_for_ts++;
+					break;
+					  }
+
 			}
+			
 		}
+		
 	}
 	if (check_for_ts) {
+		
 		for (sp = 0; sp < bm->K_num_tot_sp; sp++) {
 			if (FunctGroupArray[sp].isVertebrate == TRUE) {
 				for (b = 0; b < bm->tsRecruit->nv; b++) {

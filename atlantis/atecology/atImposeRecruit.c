@@ -83,6 +83,7 @@ int Load_Imposed_Recruits(MSEBoxModel *bm, FILE *llogfp) {
                     }
                 }
             }
+			
 		} else
 			quit("Expecting catch time series but didn't find any\n");
 	} else {
@@ -129,9 +130,12 @@ double Get_Loaded_MultRecruits(MSEBoxModel *bm, int guildcase, int boxkey_id, in
 	int ts_id = tsRecruitsid[guildcase];
     double tsEvaled = 0.0;
     
-    /* Load reruits */
+    /* Load recruits */
+	
+	printf("Recruit %d -- %d", guildcase, boxkey_id);
     if (tsRecruitstype == interpolate_id)
         tsEvaled = tsEval(&this_tsRecruits->ts, ts_id, bm->t);
+		
     else
         tsEvaled = tsEvalEx(&this_tsRecruits->ts, ts_id, bm->t);
 
