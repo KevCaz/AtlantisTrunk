@@ -57,12 +57,12 @@ void Saturation_Check(MSEBoxModel *bm, double ***newwc, double ***newsed) {
 				if (strcmp(bm->tinfo[n].name, "Oxygen") == 0) {
 					/* Loop through layers and check for saturation */
 					for (k = 0; k < bp->nz; k++) {
-						if (newwc[b][k][n] > 8000.0)
-							newwc[b][k][n] = 8000.0;
+						if (newwc[b][k][n] > 12000.0)
+							newwc[b][k][n] = 12000.0;
 					}
 					for (k = 0; k < sm->nz; k++) {
-						if (newsed[b][k][n] > 8000.0)
-							newsed[b][k][n] = 8000.0;
+						if (newsed[b][k][n] > 12000.0)
+							newsed[b][k][n] = 12000.0;
 					}
 					break;
 				}
